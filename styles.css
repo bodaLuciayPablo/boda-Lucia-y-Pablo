@@ -787,6 +787,12 @@ footer {
 
 /* Portada en móvil (pantalla vertical): acuarela un poco más ancha que la pantalla */
 @media (max-aspect-ratio: 3/4) {
+  /* En vertical la portada no ocupa toda la pantalla: texto arriba y acuarela justo debajo */
+  #hero {
+    height: auto; min-height: 0;
+    justify-content: flex-start;
+    padding: 128px 0 calc(115vw * 0.46 * 0.9 + 36px);
+  }
   .hero-bg { background-size: 115vw auto; }
-  .hero-content { margin-bottom: 0; margin-top: 14vh; }
+  .hero-content { margin: 0; }
 }
