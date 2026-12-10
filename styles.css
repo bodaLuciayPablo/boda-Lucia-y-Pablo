@@ -821,3 +821,10 @@ footer {
   width: 6px; height: 6px; margin: -3px 0 0 -3px;
   background: #fff; border-radius: 50%;
 }
+
+.ev-map-label {
+  position: absolute; left: calc(50% + 16px); top: 50%; transform: translateY(-30px);
+  background: #fff; padding: 5px 9px; border-radius: 2px;
+  font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 0.5px; color: var(--dark);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2); white-space: nowrap; pointer-events: none;
+}
