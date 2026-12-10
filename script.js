@@ -90,6 +90,7 @@ const alojamientoInput  = document.getElementById('r-alojamiento');
 const personasDetalle   = document.getElementById('personas-detalle');
 
 const MENU_OPTIONS = [
+  ['infantil', 'Menú infantil'],
   ['sin-restricciones', 'Sin restricciones'],
   ['vegetariano', 'Vegetariano'],
   ['vegano', 'Vegano'],
@@ -97,12 +98,14 @@ const MENU_OPTIONS = [
   ['sin-lactosa', 'Sin lactosa'],
   ['sin-mariscos', 'Sin mariscos'],
   ['sin-frutos-secos', 'Sin frutos secos'],
-  ['infantil', 'Menú infantil'],
   ['otro', 'Otro (indicar en notas)']
 ];
 
 function menuOptionsHTML() {
-  return MENU_OPTIONS.map(([v, label]) => `<option value="${v}">${label}</option>`).join('');
+  // "Sin restricciones" sale marcado por defecto; cada invitado puede cambiarlo
+  return MENU_OPTIONS.map(([v, label]) =>
+    `<option value="${v}"${v === 'sin-restricciones' ? ' selected' : ''}>${label}</option>`
+  ).join('');
 }
 
 // Genera los campos de nombre/menú según el nº de personas
@@ -126,7 +129,6 @@ function renderPersonasDetalle() {
         <div class="rsvp-field">
           <label for="p-menu-${i}" class="sr-only">Menú especial</label>
           <select id="p-menu-${i}">
-            <option value="" disabled selected>Menú especial</option>
             ${menuOptionsHTML()}
           </select>
         </div>`;

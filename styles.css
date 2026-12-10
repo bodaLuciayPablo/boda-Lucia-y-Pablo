@@ -350,7 +350,7 @@ strong, b { font-style: italic; }
   max-width: 380px;
 }
 .ev-meta {
-  margin-bottom: 32px;
+  margin-bottom: 0;
 }
 .ev-meta-row {
   display: flex; align-items: baseline; gap: 10px;
@@ -359,6 +359,8 @@ strong, b { font-style: italic; }
   font-size: 14px; color: var(--muted);
 }
 .ev-meta-row:first-child { border-top: 0.5px solid rgba(184,157,114,0.25); }
+/* La última fila no lleva línea: la del desplegable de dress code hace de separador */
+.ev-meta-row:last-child { border-bottom: none; }
 .info-toggle summary strong { font-weight: 500; color: var(--dark, #2a2520); }
 /* Aviso de llegar 15 min antes: mismo estilo que los nombres de restaurantes */
 .ev-meta-row strong { font-weight: 400; color: inherit; }
@@ -499,12 +501,13 @@ strong, b { font-style: italic; }
   font-size: 14px; color: var(--muted); line-height: 1.85;
 }
 .aranjuez-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  /* flex en vez de grid para que la última fila quede centrada */
+  display: flex; flex-wrap: wrap; justify-content: center;
   gap: 24px;
   max-width: 1060px; margin: 64px auto 0;
 }
 .lugar-card {
+  flex: 0 0 calc((100% - 48px) / 3);
   text-align: left; position: relative; overflow:hidden;
   background: var(--cream);
   transition: transform 0.4s;
@@ -671,16 +674,16 @@ footer {
 }
 .footer-date {
   font-size: 10px; letter-spacing:5px; text-transform:uppercase;
-  color: var(--muted); margin-bottom:40px;
+  color: rgba(255,255,255,0.65); margin-bottom:40px;
 }
 .footer-msg {
   font-family:'Cormorant Garamond',serif;
-  font-size:18px; font-style:italic; color:rgba(255,255,255,0.3);
+  font-size:18px; font-style:italic; color:rgba(255,255,255,0.8);
   max-width:400px; margin:0 auto 48px; line-height:1.7;
 }
 .footer-bottom {
   font-size:10px; letter-spacing:2px; text-transform:uppercase;
-  color:rgba(255,255,255,0.15); border-top:0.5px solid rgba(255,255,255,0.07);
+  color:rgba(255,255,255,0.55); border-top:0.5px solid rgba(255,255,255,0.15);
   padding-top:28px;
 }
 
@@ -734,7 +737,7 @@ footer {
   .llegar-inner { grid-template-columns:1fr; }
   .llegar-map { min-height:320px; }
   .llegar-info { padding:60px 40px; }
-  .aranjuez-grid { grid-template-columns:1fr 1fr; }
+  .lugar-card { flex-basis: calc((100% - 24px) / 2); }
   .gallery-grid { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
   .gallery-cell { grid-column:auto!important; grid-row:auto!important; height:200px; }
   .rsvp-row { grid-template-columns:1fr; }
@@ -745,7 +748,7 @@ footer {
   #nav { padding:0 24px; }
 }
 @media(max-width:600px) {
-  .aranjuez-grid { grid-template-columns:1fr; }
+  .lugar-card { flex-basis: 100%; }
   .bienvenida-text { padding:48px 28px; }
   .event-card { padding:40px 28px; }
   #eldia, #aranjuez, #fotos, #faq { padding:80px 24px; }
@@ -796,3 +799,6 @@ footer {
   .hero-bg { background-size: 115vw auto; }
   .hero-content { margin: 0; }
 }
+
+/* Teléfonos en la FAQ */
+.faq-a a { color: inherit; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; white-space: nowrap; }
