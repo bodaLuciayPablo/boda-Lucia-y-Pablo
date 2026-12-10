@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Lucia y Pablo//Boda//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:boda-2027@bodaluciaypablo.github.io
+DTSTAMP:20261210T000000Z
+DTSTART:20270424T113000Z
+DTEND:20270424T213000Z
+SUMMARY:Boda Lucía & Pablo
+LOCATION:Finca El Regajal\, Antigua Ctra. Andalucía km 50.5\, Aranjuez
+DESCRIPTION:Os pedimos llegar 15 minutos antes. https://bodaluciaypablo.github.io/boda-Lucia-y-Pablo/
+GEO:40.0044799;-3.600651
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Boda Lucía & Pablo
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
