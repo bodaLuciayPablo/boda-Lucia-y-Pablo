@@ -90,8 +90,8 @@ const alojamientoInput  = document.getElementById('r-alojamiento');
 const personasDetalle   = document.getElementById('personas-detalle');
 
 const MENU_OPTIONS = [
-  ['infantil', 'Menú infantil'],
   ['sin-restricciones', 'Sin restricciones'],
+  ['infantil', 'Menú infantil'],
   ['vegetariano', 'Vegetariano'],
   ['vegano', 'Vegano'],
   ['sin-gluten', 'Sin gluten (celíaco)'],
