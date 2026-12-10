@@ -311,7 +311,7 @@ async function uploadFoto() {
 }
 
 /* ── CUENTA ATRÁS ── */
-const boda = new Date('2027-04-24T13:00:00').getTime();
+const boda = new Date('2027-04-24T13:30:00+02:00') // 13:30 hora de España (abril, horario de verano).getTime();
 
 function tickCD() {
   const cdContainer = document.getElementById('countdown');
